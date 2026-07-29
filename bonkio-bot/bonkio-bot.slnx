@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../BonkClient/BonkClient.csproj" />
+  <Project Path="bonkio-bot.csproj" />
+</Solution>
