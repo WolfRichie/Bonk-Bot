@@ -1,6 +1,8 @@
-namespace BonkClient.Events;
+using BonkClient.Protocol.Events;
 
-public sealed class PlayerLeftEvent() : MessageEvent(5)
+namespace BonkClient.Protocol.Incoming;
+
+public class PlayerLeftEvent() : MessageEvent(5)
 {
     [EventDataIndex(0)] public int PlayerId { get; set; }
 

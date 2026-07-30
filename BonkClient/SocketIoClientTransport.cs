@@ -1,12 +1,12 @@
 using System.Net.WebSockets;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using BonkClient.Events;
+using BonkClient.Protocol.Events;
 using Websocket.Client;
 
 namespace BonkClient.Transport;
 
-public sealed class SocketIoClientTransport : IDisposable
+public class SocketIoClientTransport : IDisposable
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web)
     {

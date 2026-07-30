@@ -1,12 +1,10 @@
-using BonkClient.Events;
+using BonkClient.Protocol.Events;
 
 namespace BonkClient.Protocol.Outgoing;
 
-internal sealed class KickBanPlayerEvent : MessageEvent
+internal class KickBanPlayerEvent() : MessageEvent(9)
 {
-    public KickBanPlayerEvent() : base(9) {}
-
     [EventDataIndex(0)] public KickBanPlayerPayload? Payload { get; init; }
 }
 
-internal sealed record KickBanPlayerPayload(int Banshortid, bool Kickonly);
+internal record KickBanPlayerPayload(int Banshortid, bool Kickonly);

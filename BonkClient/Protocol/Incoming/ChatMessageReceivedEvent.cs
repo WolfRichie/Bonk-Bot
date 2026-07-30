@@ -1,6 +1,6 @@
-using BonkClient.Events;
+using BonkClient.Protocol.Events;
 
-public sealed class ChatMessageReceivedEvent() : MessageEvent(20)
+public class ChatMessageReceivedEvent() : MessageEvent(20)
 {
     [EventDataIndex(0)] public int PlayerId { get; set; }
 

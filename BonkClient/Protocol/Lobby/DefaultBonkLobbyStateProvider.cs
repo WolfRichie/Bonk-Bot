@@ -1,18 +1,19 @@
 namespace BonkClient.Protocol.Lobby;
 
-public sealed class DefaultBonkLobbyStateProvider : IBonkLobbyStateProvider
+public class DefaultBonkLobbyStateProvider : IBonkLobbyStateProvider
 {
-    public object CreateLobbyState(int sessionId) => new BonkLobbyState
-    {
-        SessionId = sessionId,
-        GameSettings = new BonkLobbyGameSettings
+    public object CreateLobbyState(int sessionId) =>
+        new BonkLobbyState
         {
-            Map = new BonkLobbyMap
+            SessionId = sessionId,
+            GameSettings = new()
             {
-                Settings = new BonkLobbyMapSettings(),
-                Physics = new BonkLobbyMapPhysics(),
-                Metadata = new BonkLobbyMapMetadata()
+                Map = new()
+                {
+                    Settings = new(),
+                    Physics = new(),
+                    Metadata = new()
+                }
             }
-        }
-    };
+        };
 }

@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Text.Json;
 
-namespace BonkClient.Events;
+namespace BonkClient.Protocol.Events;
 
 internal static class PacketMapper
 {

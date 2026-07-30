@@ -1,9 +1,9 @@
-namespace BonkClient.Events;
+using BonkClient.Protocol.Events;
 
-public sealed class PlayerPingUpdateEvent : MessageEvent
+namespace BonkClient.Protocol.Incoming;
+
+public class PlayerPingUpdateEvent() : MessageEvent(1)
 {
-    public PlayerPingUpdateEvent() : base(1) {}
-
     [EventDataIndex(0)] public Dictionary<string, int> Pings { get; set; } = [];
 
     [EventDataIndex(1)] public int Id { get; set; }

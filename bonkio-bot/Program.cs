@@ -2,6 +2,7 @@ using BonkClient;
 using BonkClient.Protocol.Lobby;
 using Microsoft.Extensions.DependencyInjection;
 
+
 ServiceCollection services = new();
 services.AddBonkClient("b2amsterdam1.bonk.io");
 services.AddSingleton<IBonkLobbyStateProvider, BotLobbyStateProvider>();

@@ -1,10 +1,11 @@
 using BonkClient.Protocol.Models;
-using BonkClient.Rooms;
 
 namespace BonkClient.Rooms;
 
-public sealed class RoomPlayer
+public class RoomPlayer
 {
+    private BonkRoomClient? _room;
+
     public required int Id { get; init; }
     public required string PeerId { get; init; }
     public required string Username { get; init; }
@@ -12,26 +13,29 @@ public sealed class RoomPlayer
     public required int Level { get; init; }
     public required int JoinedViaShareLink { get; init; }
     public required RoomAvatar Avatar { get; init; }
+
     public int Ping { get; set; }
+    public bool IsReady { get; set; } = false;
 
-    public Task SetBalanceAsync(BonkRoomClient room, double balance)
+    internal void BindRoom(BonkRoomClient room) => _room = room;
+
+    public Task SetBalanceAsync(double balance)
     {
-        ArgumentNullException.ThrowIfNull(room);
-
-        return room.SetBalanceAsync(Id, balance);
+        BonkRoomClient room = GetRoomClient();
+        return room.SetBalanceAsync(player: this, balance);
     }
 
-    public Task KickAsync(BonkRoomClient room)
+    public Task KickAsync()
     {
-        ArgumentNullException.ThrowIfNull(room);
-
-        return room.KickAsync(Id);
+        BonkRoomClient room = GetRoomClient();
+        return room.KickAsync(player: this);
     }
 
-    public Task BanAsync(BonkRoomClient room)
+    public Task BanAsync()
     {
-        ArgumentNullException.ThrowIfNull(room);
-
-        return room.BanAsync(Id);
+        BonkRoomClient room = GetRoomClient();
+        return room.BanAsync(player: this);
     }
+
+    private BonkRoomClient GetRoomClient() => _room ?? throw new InvalidOperationException("RoomPlayer is not bound to a room client.");
 }

@@ -1,7 +1,7 @@
-namespace BonkClient.Events;
+namespace BonkClient.Protocol.Events;
 
 [AttributeUsage(AttributeTargets.Property, AllowMultiple = false)]
-public sealed class EventDataIndexAttribute(int index) : Attribute
+public class EventDataIndexAttribute(int index) : Attribute
 {
     public int Index { get; } = index;
 }

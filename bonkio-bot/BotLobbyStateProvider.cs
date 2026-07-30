@@ -1,6 +1,6 @@
 using BonkClient.Protocol.Lobby;
 
-public sealed class BotLobbyStateProvider : IBonkLobbyStateProvider
+public class BotLobbyStateProvider : IBonkLobbyStateProvider
 {
     public object CreateLobbyState(int sessionId)
     {

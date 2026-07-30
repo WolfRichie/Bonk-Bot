@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
-using BonkClient.Events;
 using BonkClient.Protocol.Lobby;
 using BonkClient.Rooms;
 using BonkClient.Transport;
+using BonkClient.Protocol.Events;
 
 namespace BonkClient;
 

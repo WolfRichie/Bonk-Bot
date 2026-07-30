@@ -1,4 +1,4 @@
-﻿    namespace BonkClient;
+﻿namespace BonkClient;
 
 public class Util
 {

@@ -1,8 +1,9 @@
+using BonkClient.Protocol.Events;
 using BonkClient.Protocol.Models;
 
-namespace BonkClient.Events;
+namespace BonkClient.Protocol.Incoming;
 
-public sealed class PlayerJoinedEvent() : MessageEvent(4)
+public class PlayerJoinedEvent() : MessageEvent(4)
 {
     [EventDataIndex(0)] public int PlayerId { get; set; }
 

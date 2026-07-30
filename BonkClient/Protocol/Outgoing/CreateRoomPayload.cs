@@ -3,7 +3,7 @@ using BonkClient.Protocol.Models;
 
 namespace BonkClient.Protocol.Outgoing;
 
-internal sealed class CreateRoomPayload
+internal class CreateRoomPayload
 {
     [JsonPropertyName("peerID")] public required string PeerId { get; init; }
 

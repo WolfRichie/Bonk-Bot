@@ -1,6 +1,6 @@
 namespace BonkClient.Protocol.Models;
 
-public sealed class RoomAvatar
+public class RoomAvatar
 {
     [System.Text.Json.Serialization.JsonPropertyName("layers")]
     public IReadOnlyList<object> Layers { get; init; } = [];

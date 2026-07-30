@@ -3,7 +3,7 @@ using BonkClient.Transport;
 
 namespace BonkClient;
 
-public sealed class BonkClient : IDisposable
+public class BonkClient : IDisposable
 {
     private readonly SocketIoClientTransport _transport;
 

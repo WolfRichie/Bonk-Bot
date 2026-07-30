@@ -1,6 +1,6 @@
 using System.Reflection;
 
-namespace BonkClient.Events;
+namespace BonkClient.Protocol.Events;
 
 public abstract class MessageEvent(int eventId)
 {

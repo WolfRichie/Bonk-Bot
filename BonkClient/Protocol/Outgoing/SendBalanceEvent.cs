@@ -1,12 +1,10 @@
-using BonkClient.Events;
+using BonkClient.Protocol.Events;
 
 namespace BonkClient.Protocol.Outgoing;
 
-internal sealed class SendBalanceEvent : MessageEvent
+internal class SendBalanceEvent() : MessageEvent(29)
 {
-    public SendBalanceEvent() : base(29) {}
-
     [EventDataIndex(0)] public SendBalancePayload? Payload { get; init; }
 }
 
-internal sealed record SendBalancePayload(int Sid, double Bal);
+internal record SendBalancePayload(int Sid, double Bal);

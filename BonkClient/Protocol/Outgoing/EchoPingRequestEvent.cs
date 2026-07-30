@@ -1,12 +1,10 @@
-using BonkClient.Events;
+using BonkClient.Protocol.Events;
 
 namespace BonkClient.Protocol.Outgoing;
 
-internal sealed class EchoPingRequestEvent : MessageEvent
+internal class EchoPingRequestEvent() : MessageEvent(1)
 {
-    public EchoPingRequestEvent() : base(1) {}
-
     [EventDataIndex(0)] public EchoPingRequestPayload? Payload { get; init; }
 }
 
-internal sealed record EchoPingRequestPayload(int Id);
+internal record EchoPingRequestPayload(int Id);

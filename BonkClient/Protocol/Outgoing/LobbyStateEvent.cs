@@ -1,8 +1,8 @@
-using BonkClient.Events;
+using BonkClient.Protocol.Events;
 
 namespace BonkClient.Protocol.Outgoing;
 
-internal sealed class LobbyStateEvent() : MessageEvent(11)
+internal class LobbyStateEvent() : MessageEvent(11)
 {
     [EventDataIndex(0)] public object? Payload { get; init; }
 }

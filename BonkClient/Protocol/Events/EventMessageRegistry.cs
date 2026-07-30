@@ -1,6 +1,6 @@
-namespace BonkClient.Events;
+namespace BonkClient.Protocol.Events;
 
-public sealed class EventMessageRegistry
+public class EventMessageRegistry
 {
     private readonly Dictionary<int, List<Action<IReadOnlyList<object?>>>> _handlers = [];
 

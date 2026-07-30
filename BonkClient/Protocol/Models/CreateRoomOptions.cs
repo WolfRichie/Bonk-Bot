@@ -1,8 +1,8 @@
 namespace BonkClient.Protocol.Models;
 
-public sealed class CreateRoomOptions
+public class CreateRoomOptions
 {
-    public string RoomName { get; init; } = "net's game";
+    public string RoomName { get; init; } = "Example Room";
     public int MaxPlayers { get; init; } = 6;
     public string Password { get; init; } = string.Empty;
     public int DbId { get; init; }
@@ -16,7 +16,7 @@ public sealed class CreateRoomOptions
     public int Hidden { get; init; }
     public bool Quick { get; init; }
     public string Mode { get; init; } = "custom";
-    public string GuestName { get; init; } = "net";
+    public string GuestName { get; init; } = "New Player";
     public string? Token { get; init; }
     public RoomAvatar Avatar { get; init; } = new();
 }

@@ -1,11 +1,12 @@
 using System;
 using System.Linq;
 using System.Globalization;
-using BonkClient.Events;
 using BonkClient.Rooms;
 using BonkClientClient = BonkClient.BonkClient;
+using BonkClient.Protocol.Events;
+using BonkClient.Protocol.Incoming;
 
-public sealed class EventMessageHandler
+public class EventMessageHandler
 {
     private readonly BonkClientClient _bonkClient;
     private readonly RoomService _roomService;
@@ -53,7 +54,7 @@ public sealed class EventMessageHandler
                 break;
             case "!room":
                 await _bonkClient.Room.SendMessageAsync(
-                    $"Room {_roomService.RoomDatabaseId} at address {_roomService.RoomAddress}"
+                    $"Room {_roomService.Info.RoomDatabaseId} at address {_roomService.Info.RoomAddress}"
                 );
                 break;
             case {} command when command.StartsWith("!bal ", StringComparison.Ordinal):
@@ -76,7 +77,7 @@ public sealed class EventMessageHandler
                 throw new FormatException("Invalid balance value.");
             }
 
-            await player.SetBalanceAsync(_bonkClient.Room, balance);
+            await player!.SetBalanceAsync(balance);
             await _bonkClient.Room.SendMessageAsync($"{username} set their balance to {balance}.");
         }
         catch (Exception ex)
